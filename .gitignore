@@ -1,0 +1,25 @@
+.local/
+.gradle/
+build/
+local.properties
+__pycache__/
+*.apk
+*.aar
+*.onnx
+*.gguf
+.kotlin/
+
+# Local release inputs and build outputs
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.apk
+*.aab
+*.sqlite
+*.sqlite3
+*.db

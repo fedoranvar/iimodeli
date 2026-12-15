@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "publisher": "org.dom",
+  "sequence": 2,
+  "models": [
+    {
+      "schemaVersion": 1,
+      "key": {
+        "publisher": "org.dom",
+        "modelId": "gigaam-v3-ctc",
+        "version": "4fb5407ff028a69fec516cdf4c10fac9ddea7c16",
+        "variant": "int8"
+      },
+      "name": "GigaAM v3 CTC INT8",
+      "description": "Русская STT; GigaAM v3 e2e CTC, inline ONNX и tokens. Независимые runtime у потребителей.",
+      "category": "stt",
+      "family": "gigaam-v3-ctc",
+      "versionOrder": 3,
+      "revision": "4fb5407ff028a69fec516cdf4c10fac9ddea7c16",
+      "languages": [
+        "ru"
+      ],
+      "license": {
+        "id": "MIT",
+        "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/4fb5407ff028a69fec516cdf4c10fac9ddea7c16/LICENSE"
+      },
+      "format": "onnx",
+      "quantization": "int8",
+      "availability": "INSTALLABLE",
+      "sources": [
+        {
+          "id": "file-0",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/4fb5407ff028a69fec516cdf4c10fac9ddea7c16/model.int8.onnx",
+          "revision": "4fb5407ff028a69fec516cdf4c10fac9ddea7c16",
+          "sizeBytes": 224893661,
+          "sha256": "d5fea8df94263c285e54b21e5774b707c707192d3bdbeffd7b1eb07fb6743b35"
+        },
+        {
+          "id": "file-1",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/4fb5407ff028a69fec516cdf4c10fac9ddea7c16/tokens.txt",
+          "revision": "4fb5407ff028a69fec516cdf4c10fac9ddea7c16",
+          "sizeBytes": 2007,
+          "sha256": "142de7570b3de5b3035ce111a89c228e80e6085273731d944093ddf24fa539cd"
+        }
+      ],
+      "files": [
+        {
+          "path": "model.int8.onnx",
+          "size": 224893661,
+          "sha256": "d5fea8df94263c285e54b21e5774b707c707192d3bdbeffd7b1eb07fb6743b35",
+          "role": "weights",
+          "sourceIds": [
+            "file-0"
+          ]
+        },
+        {
+          "path": "tokens.txt",
+          "size": 2007,
+          "sha256": "142de7570b3de5b3035ce111a89c228e80e6085273731d944093ddf24fa539cd",
+          "role": "tokens",
+          "sourceIds": [
+            "file-1"
+          ]
+        }
+      ],
+      "runtimes": [
+        {
+          "runtimeId": "sherpa-onnx",
+          "versions": [
+            "2.0.4"
+          ],
+          "adapterId": "zahar-gigaam-path",
+          "modes": [
+            "STANDALONE"
+          ],
+          "evidence": "Source: GigaamAdapter.kt, Захар 3e709ff; docs/STAGE2.md. Shared sherpa load не подтверждён."
+        },
+        {
+          "runtimeId": "onnxruntime-c-api",
+          "versions": [
+            "1.28.2"
+          ],
+          "adapterId": "iimodeli-poc-inline-buffer",
+          "modes": [
+            "SHARED"
+          ],
+          "evidence": "Измерено: docs/POC.md, Poco API37 ARM64, JNI/CreateSessionFromArray. Только session load, не полный STT."
+        },
+        {
+          "runtimeId": "sherpa-onnx",
+          "versions": [
+            "2.0.4"
+          ],
+          "adapterId": "slovo-gigaam-path",
+          "modes": [
+            "STANDALONE"
+          ],
+          "evidence": "Measured: Slovo Stage 2, Poco API37 ARM64; pinned upstream AAR 1a0408dd, public WAV native decode. docs/STAGE5.md. Shared loader unavailable."
+        }
+      ],
+      "evidence": [
+        "docs/stage1-inputs.json",
+        "docs/POC.md"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "key": {
+        "publisher": "org.dom",
+        "modelId": "supertonic-3-ru",
+        "version": "1",
+        "variant": "int8"
+      },
+      "name": "Supertonic 3 RU INT8",
+      "description": "Русский пакет Захара: четыре ONNX графа, индексатор, голоса и лицензия весов.",
+      "category": "tts",
+      "family": "supertonic-3",
+      "versionOrder": 1,
+      "revision": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427",
+      "languages": [
+        "ru"
+      ],
+      "license": {
+        "id": "LicenseRef-OpenRAIL-M",
+        "url": "https://huggingface.co/Supertone/supertonic-3/resolve/3cadd1ee6394adea1bd021217a0e650ede09a323/LICENSE",
+        "acceptanceRequired": true
+      },
+      "format": "onnx",
+      "quantization": "int8",
+      "availability": "INSTALLABLE",
+      "sources": [
+        {
+          "id": "archive",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+          "revision": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427",
+          "sizeBytes": 128774318,
+          "sha256": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427",
+          "archiveRoot": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11"
+        },
+        {
+          "id": "license",
+          "url": "https://huggingface.co/Supertone/supertonic-3/resolve/3cadd1ee6394adea1bd021217a0e650ede09a323/LICENSE",
+          "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+          "sizeBytes": 15007,
+          "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f"
+        }
+      ],
+      "files": [
+        {
+          "path": "duration_predictor.int8.onnx",
+          "size": 3700147,
+          "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+          "role": "weights",
+          "sourceIds": [
+            "archive"
+          ]
+        },
+        {
+          "path": "text_encoder.int8.onnx",
+          "size": 36416150,
+          "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+          "role": "weights",
+          "sourceIds": [
+            "archive"
+          ]
+        },
+        {
+          "path": "vector_estimator.int8.onnx",
+          "size": 78400833,
+          "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+          "role": "weights",
+          "sourceIds": [
+            "archive"
+          ]
+        },
+        {
+          "path": "vocoder.int8.onnx",
+          "size": 25991073,
+          "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+          "role": "weights",
+          "sourceIds": [
+            "archive"
+          ]
+        },
+        {
+          "path": "tts.json",
+          "size": 8253,
+          "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+          "role": "support",
+          "sourceIds": [
+            "archive"
+          ]
+        },
+        {
+          "path": "unicode_indexer.bin",
+          "size": 262144,
+          "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+          "role": "support",
+          "sourceIds": [
+            "archive"
+          ]
+        },
+        {
+          "path": "voice.bin",
+          "size": 517168,
+          "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+          "role": "support",
+          "sourceIds": [
+            "archive"
+          ]
+        },
+        {
+          "path": "license.txt",
+          "size": 15007,
+          "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+          "role": "license",
+          "sourceIds": [
+            "license"
+          ]
+        }
+      ],
+      "runtimes": [
+        {
+          "runtimeId": "sherpa-onnx",
+          "versions": [
+            "2.0.4"
+          ],
+          "adapterId": "zahar-supertonic-path",
+          "modes": [
+            "STANDALONE"
+          ],
+          "evidence": "Source: SupertonicAdapter.kt и docs/STAGE3.1.md Захара 3e709ff, private-TTS AAR e6d40c2c. Shared не проверялся."
+        }
+      ],
+      "evidence": [
+        "docs/stage1-inputs.json"
+      ]
+    }
+  ]
+}
